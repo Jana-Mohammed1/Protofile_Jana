@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -163,7 +164,7 @@ html[dir=rtl] .idea{font-family:'Cairo',sans-serif;font-weight:700}
 .send:hover{background:var(--ink)}
 .note{text-align:center;font-size:.9rem;color:#a0a8a2;margin-top:26px}
 /* compact sizing */
-html{font-size:14px;scroll-padding-top:70px}
+html{font-size:clamp(13.5px,.25vw + 11.5px,15.5px);scroll-padding-top:70px}
 .w{padding:0 20px;max-width:1080px}
 nav{height:62px}
 .logo{font-size:1.6rem}
@@ -245,6 +246,25 @@ section{padding:48px 0}
 .edu small{font-size:1rem}
 h3.idea{color:var(--ink);margin-bottom:14px}
 @media(max-width:700px){.ab{padding:24px 20px}.bigq{font-size:1.3rem}}
+/* separate pages */
+[hidden]{display:none!important}
+main{min-height:72vh}
+section[data-p]:not([hidden]){animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.links a.on:not(.btn){color:var(--ink);font-weight:700;box-shadow:0 2px 0 var(--sage)}
+.links a.btn.on{background:var(--ink)}
+.up{border:0;cursor:pointer}
+@media(max-width:860px){
+nav{height:auto;flex-direction:column;align-items:flex-start;padding:10px 0 8px;gap:6px}
+.links{width:100%;overflow-x:auto;gap:20px;padding-bottom:6px}
+.links a{white-space:nowrap;flex:none}
+.links a:not(.btn){display:inline-block}
+}
+/* responsive */
+@media(max-width:900px){.arch{max-width:420px;width:100%;margin:0 auto;min-height:340px}}
+@media(max-width:560px){.pv{height:150px}.cr{gap:14px}.ci-row{gap:24px}.meta{gap:18px}.btn{padding:10px 16px}}
+@media(min-width:1400px){.w{max-width:1180px}}
+img,svg{max-width:100%}
 </style>
 </head>
 <body>
@@ -255,14 +275,13 @@ h3.idea{color:var(--ink);margin-bottom:14px}
 </nav></div></header>
 
 <main id="home">
-<section class="hero"><div class="w hg">
+<section class="hero" data-p="home"><div class="w hg">
 <div>
 <div class="pill"><i></i>Open to learning &amp; opportunities</div>
 <div class="eyebrow">Hello, welcome to my profile</div>
 <h1>Building my future <span class="serif">through technology.</span></h1>
 <p class="lead">I’m Jana, a Computer and Network Engineering student passionate about technology, innovation, and creating meaningful solutions.</p>
 <div class="cta"><a class="btn" href="#projects">Explore My Work ↗</a><a class="btn o" href="#about">More About Me</a></div>
-<div class="meta"><span>Based in Saudi Arabia</span><span>Computer Engineering Student</span></div>
 </div>
 <div class="arch" aria-hidden="true">
 <span class="jr">JOURNEY</span>
@@ -271,7 +290,7 @@ h3.idea{color:var(--ink);margin-bottom:14px}
 </div>
 </div></section>
 
-<section id="about"><div class="w">
+<section id="about" data-p="about"><div class="w">
 <div class="head"><div><div class="eyebrow">01 — Introduction</div><h2><span class="serif">about me.</span></h2></div><span class="tagr">About / 01</span></div>
 <div class="ag2">
 <div class="card ab"><span class="qm">“</span>
@@ -285,16 +304,16 @@ h3.idea{color:var(--ink);margin-bottom:14px}
 <div class="sc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><small>Current Focus</small><b>Learning &amp; Building Projects</b></div>
 </div></div></div></section>
 
-<section class="about" id="education"><div class="w">
-<div class="head"><div><div class="eyebrow">02 — Academic background</div><h2>My <span class="serif">education.</span></h2></div><span class="tagr">Education / 02</span></div>
+<section class="about" id="education" data-p="about"><div class="w">
+<div class="head"><div><div class="eyebrow">Academic background</div><h2>My <span class="serif">education.</span></h2></div><span class="tagr">Education</span></div>
 <div class="card edu">
 <div class="ico"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg></div>
 <div class="t"><div class="eyebrow" style="font-size:.72rem">Currently studying</div><h3>Bachelor’s Degree</h3><p>Computer and Network Engineering</p><small>Jazan University, Saudi Arabia</small></div>
 <span class="badge">Undergraduate</span>
 </div></div></section>
 
-<section id="skills"><div class="w">
-<div class="head"><div><div class="eyebrow">03 — What I’m exploring</div><h2>Skills &amp; <span class="serif">interests.</span></h2></div><span class="tagr">Skills / 03</span></div>
+<section id="skills" data-p="skills"><div class="w">
+<div class="head"><div><div class="eyebrow">02 — What I’m exploring</div><h2>Skills &amp; <span class="serif">interests.</span></h2></div><span class="tagr">Skills / 02</span></div>
 <p class="sub">Areas I’m currently learning and developing my knowledge in.</p>
 <div class="sk">
 <div class="card"><span class="n">01</span><div class="ico2"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><h3>Programming</h3><p>Learning Python and exploring web development.</p><span class="tag">Currently learning</span></div>
@@ -303,8 +322,8 @@ h3.idea{color:var(--ink);margin-bottom:14px}
 <div class="card"><span class="n">04</span><div class="ico2"><svg viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0M8 15a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1.5"/></svg></div><h3>Internet of Things</h3><p>Exploring connected devices and smart technologies.</p><span class="tag">Area of interest</span></div>
 </div></div></section>
 
-<section class="work" id="projects"><div class="w">
-<div class="head"><div><div class="eyebrow">04 — Selected work</div><h2>Things I’m <span class="serif">building.</span></h2></div><span class="tagr">Work / 04</span></div>
+<section class="work" id="projects" data-p="projects"><div class="w">
+<div class="head"><div><div class="eyebrow">03 — Selected work</div><h2>Things I’m <span class="serif">building.</span></h2></div><span class="tagr">Work / 03</span></div>
 <p class="sub">A collection of my learning projects and future experiments.</p>
 <div class="f" id="filters"><button class="on" data-f="all">All</button><button data-f="web">Web Development</button><button data-f="prog">Programming</button><button data-f="idea">Ideas &amp; Concepts</button></div>
 <div class="pg">
@@ -313,8 +332,8 @@ h3.idea{color:var(--ink);margin-bottom:14px}
 <article class="pc" data-c="idea"><div class="pv" style="background:#dce6e2"><span class="no">03</span><div class="ring"></div><span class="ct">Future Concept</span></div><div class="pb"><div class="pm"><span>Engineering idea</span><span>In progress</span></div><h3>Smart Sensor System</h3><p>Exploring a concept for collecting sensor readings and displaying them on a dashboard.</p></div></article>
 </div></div></section>
 
-<section id="certificates"><div class="w">
-<div class="head"><div><div class="eyebrow">05 — Continuous learning</div><h2>Learning &amp; <span class="serif">certificates.</span></h2></div><span class="tagr">Learning / 05</span></div>
+<section id="certificates" data-p="certificates"><div class="w">
+<div class="head"><div><div class="eyebrow">04 — Continuous learning</div><h2>Learning &amp; <span class="serif">certificates.</span></h2></div><span class="tagr">Learning / 04</span></div>
 <p class="sub">Training programs and learning experiences that contribute to my professional development.</p>
 <div class="cl">
 <div class="cr"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></div><div class="t"><h3>Artificial Intelligence Principles</h3><small>SDAIA · Training Program</small></div><span class="ar">↗</span></div>
@@ -323,18 +342,18 @@ h3.idea{color:var(--ink);margin-bottom:14px}
 <div class="cr"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></div><div class="t"><h3>Future AI Programmers</h3><small>SDAIA · Training Program</small></div><span class="ar">↗</span></div>
 </div></div></section>
 
-<section class="fin" id="ahead"><div class="w">
-<div class="eyebrow">06 — Looking ahead</div>
+<section class="fin" id="ahead" data-p="home"><div class="w">
+<div class="eyebrow">Looking ahead</div>
 <h2>Learning today. <span class="serif">Creating tomorrow.</span></h2>
 <p>My ambition is to grow into an engineer who combines technical knowledge, practical experience, and creative thinking to build meaningful solutions.</p>
 <a class="btn" href="#contact">Let’s Connect ↗</a>
 </div></section>
-<section id="contact"><div class="w">
-<div class="head"><div><div class="eyebrow">07 — Get in touch</div><h2>Let’s start a <span class="serif">conversation.</span></h2></div><span class="tagr">Contact / 07</span></div>
+<section id="contact" data-p="contact"><div class="w">
+<div class="head"><div><div class="eyebrow">05 — Get in touch</div><h2>Let’s start a <span class="serif">conversation.</span></h2></div><span class="tagr">Contact / 05</span></div>
 <h3 class="idea">Have an idea or opportunity?</h3>
 <p class="sub">I’m always interested in learning, connecting, and exploring new opportunities.</p>
 <div class="ci-row">
-<a class="ci-i" href="mailto:jnahmyly@gmail.com"><span class="ci-c"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>Email</small><b dir="ltr">jnahmyly@gmail.com</b></span></a>
+<a class="ci-i" href="mailto:your-email@example.com"><span class="ci-c"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>Email</small><b dir="ltr">your-email@example.com</b></span></a>
 <div class="ci-i"><span class="ci-c"><svg viewBox="0 0 24 24"><path d="M12 21.5s7-6.5 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span><small>Location</small><b>Jazan, Saudi Arabia</b></span></div>
 </div>
 <form class="fm" id="cf">
@@ -348,8 +367,8 @@ h3.idea{color:var(--ink);margin-bottom:14px}
 </div></section>
 </main>
 
-<div class="w"><footer><span>© 2026 Jana Mohammed</span><span>Computer and Network Engineering · Saudi Arabia</span></footer></div>
-<a class="up" href="#home" aria-label="Back to top">↑</a>
+<div class="w"><footer><span>© 2026 Jana Mohammed. All rights reserved.</span><span>Computer and Network Engineering · Saudi Arabia</span></footer></div>
+<button class="up" type="button" aria-label="Back to top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
 document.getElementById('filters').addEventListener('click',function(e){
@@ -374,26 +393,26 @@ var AR={
 "I’m Jana, a student of Computer and Network Engineering based in Saudi Arabia. I’m curious about how connected systems work, from the code that runs them to the networks that carry their data.":"أنا جنا، طالبة هندسة الحاسب والشبكات في المملكة العربية السعودية. يستهويني فهم كيف تعمل الأنظمة المتصلة، من الشيفرة التي تشغّلها إلى الشبكات التي تنقل بياناتها.",
 "I enjoy learning by building: practicing Python, creating small web projects, and exploring ideas in embedded systems and IoT. My goal is to grow into an engineer who turns knowledge into practical, meaningful solutions.":"أحب التعلّم بالتطبيق: أتدرّب على بايثون، وأنشئ مشاريع ويب صغيرة، وأستكشف أفكارًا في الأنظمة المدمجة وإنترنت الأشياء. هدفي أن أصبح مهندسة تحوّل المعرفة إلى حلول عملية ذات معنى.",
 "Location":"الموقع","Saudi Arabia":"المملكة العربية السعودية","Field":"التخصص","Computer & Network Eng.":"هندسة الحاسب والشبكات","Level":"المستوى","Undergraduate":"بكالوريوس","Interests":"الاهتمامات","AI · Networks · IoT":"الذكاء الاصطناعي · الشبكات · إنترنت الأشياء",
-"02 — Academic background":"02 — الخلفية الأكاديمية","My":"مسيرتي","education.":"التعليمية.","Education / 02":"التعليم / 02","Currently studying":"أدرس حاليًا","Bachelor’s Degree":"درجة البكالوريوس","Computer and Network Engineering":"هندسة الحاسب والشبكات",
-"03 — What I’m exploring":"03 — ما أستكشفه","Skills &":"المهارات","interests.":"والاهتمامات.","Skills / 03":"المهارات / 03","Areas I’m currently learning and developing my knowledge in.":"مجالات أتعلّمها حاليًا وأطوّر معرفتي فيها.",
+"Academic background":"الخلفية الأكاديمية","My":"مسيرتي","education.":"التعليمية.","Currently studying":"أدرس حاليًا","Bachelor’s Degree":"درجة البكالوريوس","Computer and Network Engineering":"هندسة الحاسب والشبكات",
+"02 — What I’m exploring":"02 — ما أستكشفه","Skills &":"المهارات","interests.":"والاهتمامات.","Skills / 02":"المهارات / 02","Areas I’m currently learning and developing my knowledge in.":"مجالات أتعلّمها حاليًا وأطوّر معرفتي فيها.",
 "Programming":"البرمجة","Learning Python and exploring web development.":"أتعلّم بايثون وأستكشف تطوير الويب.","Currently learning":"أتعلّمها حاليًا",
 "Computer Networks":"شبكات الحاسب","Exploring network fundamentals and communication.":"أستكشف أساسيات الشبكات والاتصال.","Area of interest":"مجال اهتمام",
 "Embedded Systems":"الأنظمة المدمجة","Interested in electronics, sensors, and control systems.":"مهتمة بالإلكترونيات والحساسات وأنظمة التحكم.",
 "Internet of Things":"إنترنت الأشياء","Exploring connected devices and smart technologies.":"أستكشف الأجهزة المتصلة والتقنيات الذكية.",
-"04 — Selected work":"04 — أعمال مختارة","Things I’m":"أشياء","building.":"أبنيها.","Work / 04":"الأعمال / 04","A collection of my learning projects and future experiments.":"مجموعة من مشاريعي التعليمية وتجاربي المستقبلية.",
+"03 — Selected work":"03 — أعمال مختارة","Things I’m":"أشياء","building.":"أبنيها.","Work / 03":"الأعمال / 03","A collection of my learning projects and future experiments.":"مجموعة من مشاريعي التعليمية وتجاربي المستقبلية.",
 "All":"الكل","Web Development":"تطوير الويب","Ideas & Concepts":"أفكار ومفاهيم","Personal website":"موقع شخصي","Personal Portfolio":"البورتفوليو الشخصي",
 "A personal website designed to introduce my academic background, interests, and projects.":"موقع شخصي صُمّم للتعريف بخلفيتي الأكاديمية واهتماماتي ومشاريعي.",
 "Learning project":"مشروع تعليمي","Python Practice":"تدريب بايثون","Small programming exercises focused on functions, lists, loops, and problem solving.":"تمارين برمجية صغيرة تركّز على الدوال والقوائم والحلقات وحل المشكلات.",
 "Future Concept":"فكرة مستقبلية","Engineering idea":"فكرة هندسية","In progress":"قيد التنفيذ","Smart Sensor System":"نظام الحساسات الذكي","Exploring a concept for collecting sensor readings and displaying them on a dashboard.":"أستكشف فكرة لجمع قراءات الحساسات وعرضها على لوحة معلومات.",
-"05 — Continuous learning":"05 — التعلّم المستمر","Learning &":"التعلّم","certificates.":"والشهادات.","Learning / 05":"التعلّم / 05","Training programs and learning experiences that contribute to my professional development.":"برامج تدريبية وتجارب تعلّم تسهم في تطوري المهني.",
+"04 — Continuous learning":"04 — التعلّم المستمر","Learning &":"التعلّم","certificates.":"والشهادات.","Learning / 04":"التعلّم / 04","Training programs and learning experiences that contribute to my professional development.":"برامج تدريبية وتجارب تعلّم تسهم في تطوري المهني.",
 "Artificial Intelligence Principles":"مبادئ الذكاء الاصطناعي","Advanced AI Concepts and Applications":"مفاهيم وتطبيقات الذكاء الاصطناعي المتقدمة","Cybersecurity Fundamentals":"أساسيات الأمن السيبراني","Future AI Programmers":"مبرمجو المستقبل في الذكاء الاصطناعي",
 "SDAIA · Training Program":"سدايا · برنامج تدريبي","Tuwaiq Academy · Training Program":"أكاديمية طويق · برنامج تدريبي",
-"06 — Looking ahead":"06 — نظرة للمستقبل","Learning today.":"أتعلّم اليوم.","Creating tomorrow.":"وأصنع الغد.",
+"Looking ahead":"نظرة للمستقبل","Learning today.":"أتعلّم اليوم.","Creating tomorrow.":"وأصنع الغد.",
 "My ambition is to grow into an engineer who combines technical knowledge, practical experience, and creative thinking to build meaningful solutions.":"طموحي أن أصبح مهندسة تجمع بين المعرفة التقنية والخبرة العملية والتفكير الإبداعي لبناء حلول ذات معنى.",
 "Let’s Connect ↗":"لنتواصل ↖",
-"07 — Get in touch":"07 — تواصل معي","Contact &":"التواصل","info.":"والمعلومات.","Contact / 07":"التواصل / 07","Email":"البريد الإلكتروني","Phone":"الجوال","My information":"معلوماتي",
+"05 — Get in touch":"05 — تواصل معي","Contact &":"التواصل","info.":"والمعلومات.","Contact / 05":"التواصل / 05","Email":"البريد الإلكتروني","Phone":"الجوال","My information":"معلوماتي",
 "Name":"الاسم","Jana Mohammed":"جنا محمد","Education":"التعليم","B.Sc. Computer & Network Eng.":"بكالوريوس هندسة الحاسب والشبكات","Languages":"اللغات","Arabic · English":"العربية · الإنجليزية","Focus":"التركيز","Status":"الحالة","Open to opportunities":"منفتحة على الفرص",
-"© 2026 Jana Mohammed":"© 2026 جنا محمد","Computer and Network Engineering · Saudi Arabia":"هندسة الحاسب والشبكات · المملكة العربية السعودية"
+"© 2026 Jana Mohammed. All rights reserved.":"جميع الحقوق محفوظة © ٢٠٢٦ جنا محمد","Computer and Network Engineering · Saudi Arabia":"هندسة الحاسب والشبكات · المملكة العربية السعودية"
 };
 var items=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
 while(n=w.nextNode()){var p=n.parentNode;if(/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest('#lg,#sw'))continue;var k=n.nodeValue.replace(/\s+/g,' ').trim();if(k)items.push({n:n,o:n.nodeValue,k:k});}
@@ -410,6 +429,19 @@ set(s==='ar'?'ar':'en');
 document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var f=this;
 var b='Name: '+f.n.value+'\nEmail: '+f.e.value+'\n\n'+f.m.value;
 location.href='mailto:your-email@example.com?subject='+encodeURIComponent(f.s.value)+'&body='+encodeURIComponent(b);});
+})();
+</script>
+<script>
+(function(){
+var map={education:'about',ahead:'home'};
+function route(){
+var h=(location.hash||'#home').slice(1),pg=map[h]||h;
+if(!document.querySelector('section[data-p="'+pg+'"]'))pg='home';
+document.querySelectorAll('section[data-p]').forEach(function(x){x.hidden=x.dataset.p!==pg});
+document.querySelectorAll('.links a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+pg)});
+window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
 })();
 </script>
 </body>
